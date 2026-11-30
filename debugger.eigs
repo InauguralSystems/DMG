@@ -455,6 +455,11 @@ define debugger_run(cpu, mem, ppu, joy, scale, break_cycle, tick_limit, preset_b
     # Memory panel (south): hex_view over the live bus, whole 64K
     # address space, opened at DBG_MEM_HOME. Pure reader; never copies
     # the memory.
+    # Keep selected bytes bright on dark blue, like the rest of the panel.
+    # Hex view now chooses black/white text from the cursor fill (#1646);
+    # the default blue chooses black, outside our bright-glyph atlas.
+    local mem_theme is theme of null
+    mem_theme.hex_cursor is [40, 80, 140]
     local mem_hv is hex_view of ["mem", 0, 0, 10, 10, _dbg_mem_reader, 0x10000]
     local mm is hex_view_metrics of mem_hv
     mem_hv.scroll_y is (floor of (DBG_MEM_HOME / mem_hv.bytes_per_row)) * mm.row_h
