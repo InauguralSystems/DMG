@@ -23,8 +23,8 @@ and Tidepool.
 
 ## Toolchain
 
-EigenScript is **not** vendored. Pin **v0.13.0 minimum**; **v0.48.0**
-is the current tested release (`.devcontainer/Dockerfile` `EIGS_REF`).
+EigenScript is **not** vendored. Pin **v0.13.0 minimum**; the current tested runtime is the
+tag in `.devcontainer/Dockerfile` `EIGS_REF`.
 Two binaries matter:
 
 ```bash
