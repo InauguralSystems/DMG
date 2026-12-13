@@ -32,6 +32,9 @@ define enable_cart_ram(mem, size) as:
 
 # ---- MBC1 ROM bank low/high bits and banking mode ----
 mem is new_memory of null
+assert of [(type of mem.data) == "byte_buffer", "bus uses packed bytes"]
+assert of [(len of mem.data) == 65536, "full 16-bit address space"]
+assert of [(num_type of mem.data[0xFFFF]) == "int", "byte reads yield integers"]
 attach_rom of [mem, 64, 1]
 assert of [mem_read of [mem, 0x4000] == 1, "MBC1 starts on ROM bank 1"]
 

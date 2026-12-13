@@ -23,8 +23,8 @@ and Tidepool.
 
 ## Toolchain
 
-EigenScript is **not** vendored. Pin **v0.13.0 minimum**; the current tested runtime is the
-tag in `.devcontainer/Dockerfile` `EIGS_REF`.
+The memory bus needs EigenScript with the checked `byte_buffer` builtin.
+Use the tested commit in `.devcontainer/Dockerfile` (`EIGS_REF`).
 Two binaries matter:
 
 ```bash

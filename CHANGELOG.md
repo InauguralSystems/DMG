@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- The 64 KiB address space uses checked byte storage, reducing its payload
+  from 512 KiB to 64 KiB. Use an EigenScript build with `byte_buffer`.
+
 ### CI — the Blargg ROMs are gated (hq#58)
 - `tests/run_blargg_ci.sh` runs the 11 individual `cpu_instrs` ROMs and the
   4 timing ROMs in parallel on every push and PR, each through its runner's
