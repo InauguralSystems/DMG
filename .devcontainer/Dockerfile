@@ -27,7 +27,7 @@ RUN apt-get update \
 
 # Full EigenScript source at the pinned commit; build the gfx variant (SDL2 is
 # dlopen'd, so building needs no -dev headers). stdlib resolves at ../lib.
-ARG EIGS_REF=0e2dd23dadf5c7c1d3e9338b481329c6a5216255
+ARG EIGS_REF=fdaea0c2509edd87832a875886eb3bb1ae926475
 RUN git init /opt/eigenscript \
  && git -C /opt/eigenscript fetch --depth 1 https://github.com/InauguralSystems/EigenScript.git "${EIGS_REF}" \
  && git -C /opt/eigenscript checkout --detach FETCH_HEAD \
