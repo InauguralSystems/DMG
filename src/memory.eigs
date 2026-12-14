@@ -16,7 +16,7 @@
 
 define new_memory() as:
     return {
-        "data": buffer of 65536,
+        "data": byte_buffer of 65536,
         "rom": [],
         "cart_ram": buffer of 1,
         "rom_bank": 1,
