@@ -164,7 +164,7 @@ define _dbg_refresh_regs() as:
         # Drop the first line and stamp a wrong PC — a render fault the
         # dump does not share.
         local nl is index_of of [t, "\n"]
-        t is f"PC=DEAD\n{substr of [t, nl + 1, len of t]}"
+        t is f"PC=DEAD\n{t[nl + 1:]}"
     DBG.regs_cv.text is t
     if DBG.dis_il != null:
         _dbg_refresh_dis of null
@@ -172,7 +172,7 @@ define _dbg_refresh_regs() as:
         local ot is _dbg_oam_text of null
         if DBG.plant_oam == 1:
             local onl is index_of of [ot, "\n"]
-            ot is f"XX: DEAD\n{substr of [ot, onl + 1, len of ot]}"
+            ot is f"XX: DEAD\n{ot[onl + 1:]}"
         DBG.oam_cv.text is ot
 
 define _dbg_render_fb() as:
