@@ -42,8 +42,9 @@ for tool in timeout xargs nproc; do
         exit 1
     fi
 done
-if ! command -v /usr/bin/time >/dev/null 2>&1; then
-    echo "PREREQ MISSING: /usr/bin/time (GNU time; the runners' RSS guard needs it)"
+GNU_TIME="${GNU_TIME:-/usr/bin/time}"
+if ! command -v "$GNU_TIME" >/dev/null 2>&1; then
+    echo "PREREQ MISSING: $GNU_TIME (GNU time; the runners' RSS guard needs it)"
     exit 1
 fi
 

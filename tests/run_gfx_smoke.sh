@@ -46,7 +46,7 @@ elif command -v eigenscript >/dev/null 2>&1; then
     EIGENSCRIPT_BIN="$(command -v eigenscript)"
 else
     echo "ERROR: eigenscript binary not found."
-    echo "Set EIGENSCRIPT_GFX=/path/to/gfx-built/eigenscript."
+    echo "Set EIGENSCRIPT_GFX=/path/to/eigenscript."
     exit 1
 fi
 
@@ -80,10 +80,10 @@ fi
 if grep -q "undefined variable 'gfx_open'\|undefined variable 'ppu_render_frame'\|gfx_open:" "$LOG_FILE"; then
     if [[ "$GFX_REQUIRED" -eq 0 ]]; then
         echo "SKIP: EigenScript gfx/SDL support is not available."
-        echo "Build EigenScript with 'make gfx' or set EIGENSCRIPT_GFX=/path/to/gfx-built/eigenscript."
+        echo "Build EigenScript with 'make' or set EIGENSCRIPT_GFX=/path/to/eigenscript."
         exit 0
     fi
-    echo "FAIL: gfx smoke requires a working gfx-built EigenScript binary."
+    echo "FAIL: gfx smoke requires a hosted EigenScript binary and SDL2."
     tail -n 100 "$LOG_FILE"
     exit 1
 fi

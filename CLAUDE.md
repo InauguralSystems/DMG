@@ -25,19 +25,19 @@ and Tidepool.
 
 The memory bus needs EigenScript with the checked `byte_buffer` builtin.
 Use the tested commit in `.devcontainer/Dockerfile` (`EIGS_REF`).
-Two binaries matter:
+One hosted binary supports both modes.
 
 ```bash
 # Headless (no SDL2 needed) — Blargg ROMs, tests, benchmarks
 EIGS=${EIGENSCRIPT_BIN:-../EigenScript/src/eigenscript}
 
-# Graphical (requires libsdl2-dev; built with `make gfx`)
-EIGS_GFX=${EIGENSCRIPT_GFX:-../EigenScript/src/eigenscript-gfx}
+# Graphical (loads SDL2 at runtime)
+EIGS_GFX=${EIGENSCRIPT_GFX:-../EigenScript/src/eigenscript}
 ```
 
 Headless is enough for `tests/test_*.eigs`, all Blargg suites, and
 the Pokemon Red scripted smoke. `--gfx` mode and `run_gfx_smoke.sh`
-need the gfx binary.
+need the SDL2 runtime.
 
 ## Run / test
 
@@ -79,7 +79,7 @@ $EIGS dmg.eigs roms/cpu_instrs.gb --cycles 500000
 POKEMON_RED_ROM=/path/to/pokemon-red.gb tests/run_pokemon_red_smoke.sh
 
 # Bounded gfx smoke (uses SDL_VIDEODRIVER=dummy by default)
-EIGENSCRIPT_GFX=/path/to/eigenscript-gfx tests/run_gfx_smoke.sh
+EIGENSCRIPT_GFX=/path/to/eigenscript tests/run_gfx_smoke.sh
 
 # Debug-engine equivalence gate (#53) — CI; headless, any pin
 tests/run_debug_equivalence.sh
