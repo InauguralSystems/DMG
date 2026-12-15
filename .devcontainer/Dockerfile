@@ -2,8 +2,7 @@
 #
 # DMG runs .eigs directly against the runtime and has both a headless mode
 # (Blargg serial-output tests) and an SDL2 --gfx mode. This image carries a
-# full EigenScript source tree at a pinned commit, builds the gfx variant (a
-# strict superset of headless — runs the unit tests fine), puts it on PATH, and
+# full EigenScript source tree at a pinned commit, builds the hosted release, puts it on PATH, and
 # ships SDL2 + Xvfb so a Codespace can run the emulator graphically. CI uses
 # the same image for the ROM-free unit tests; the commit fixes the runtime version.
 FROM debian:stable-slim
@@ -25,13 +24,13 @@ RUN apt-get update \
         time \
  && rm -rf /var/lib/apt/lists/*
 
-# Full EigenScript source at the pinned commit; build the gfx variant (SDL2 is
+# Full EigenScript source at the pinned commit; build the hosted release (SDL2 is
 # dlopen'd, so building needs no -dev headers). stdlib resolves at ../lib.
 ARG EIGS_REF=fdaea0c2509edd87832a875886eb3bb1ae926475
 RUN git init /opt/eigenscript \
  && git -C /opt/eigenscript fetch --depth 1 https://github.com/InauguralSystems/EigenScript.git "${EIGS_REF}" \
  && git -C /opt/eigenscript checkout --detach FETCH_HEAD \
- && make -C /opt/eigenscript gfx CC=gcc
+ && make -C /opt/eigenscript build CC=gcc
 
 ENV EIGS_DIR=/opt/eigenscript
 ENV PATH="/opt/eigenscript/src:${PATH}"

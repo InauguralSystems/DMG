@@ -65,7 +65,7 @@ POKEMON_RED_ROM=/path/to/pokemon-red.gb tests/run_pokemon_red_smoke.sh
 # Back-compat single budget: POKEMON_RED_CYCLES=5000000 tests/run_pokemon_red_smoke.sh
 
 # Optional bounded SDL/gfx smoke test (uses SDL_VIDEODRIVER=dummy by default)
-EIGENSCRIPT_GFX=/path/to/gfx-built/eigenscript tests/run_gfx_smoke.sh
+EIGENSCRIPT_GFX=/path/to/eigenscript tests/run_gfx_smoke.sh
 # Tunables: DMG_GFX_ROM, DMG_GFX_FRAMES, DMG_GFX_FRAMESKIP, DMG_GFX_SCALE, DMG_GFX_TIMEOUT_SECONDS
 
 # Graphical

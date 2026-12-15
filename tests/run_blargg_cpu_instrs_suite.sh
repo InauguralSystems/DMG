@@ -172,8 +172,9 @@ if ! command -v timeout >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! command -v /usr/bin/time >/dev/null 2>&1; then
-    echo "ERROR: /usr/bin/time not found; RSS guard requires GNU time."
+GNU_TIME="${GNU_TIME:-/usr/bin/time}"
+if ! command -v "$GNU_TIME" >/dev/null 2>&1; then
+    echo "ERROR: $GNU_TIME not found; RSS guard requires GNU time."
     exit 1
 fi
 
@@ -203,7 +204,7 @@ for i in "${!LABELS[@]}"; do
     fi
 
     set +e
-    timeout "${TIMEOUT_SECONDS}s" /usr/bin/time -v \
+    timeout "${TIMEOUT_SECONDS}s" "$GNU_TIME" -v \
         "$EIGENSCRIPT_BIN" "$ROOT_DIR/dmg.eigs" "$ROM_PATH" --cycles "$CYCLES" \
         >"$LOG_FILE" 2>&1
     STATUS=$?
