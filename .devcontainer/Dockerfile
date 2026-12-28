@@ -26,7 +26,7 @@ RUN apt-get update \
 
 # Full EigenScript source at the pinned tag; build the hosted release (SDL2 is
 # dlopen'd, so building needs no -dev headers). stdlib resolves at ../lib.
-ARG EIGS_REF=v0.49.0
+ARG EIGS_REF=v0.49.2
 RUN git init /opt/eigenscript \
  && git -C /opt/eigenscript fetch --depth 1 https://github.com/InauguralSystems/EigenScript.git "${EIGS_REF}" \
  && git -C /opt/eigenscript checkout --detach FETCH_HEAD \
